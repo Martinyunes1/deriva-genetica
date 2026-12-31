@@ -132,7 +132,7 @@ return col;}`;
   const nz3 = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
   const nrm3 = (P, i) => { const a = [P[i + 3] - P[i], P[i + 4] - P[i + 1], P[i + 5] - P[i + 2]], b = [P[i + 6] - P[i], P[i + 7] - P[i + 1], P[i + 8] - P[i + 2]], n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...n) || 1; return n.map(v => v / l * 127); };
   function plant(raw, D = 1) {
-    const KD = Sim.kindOf(raw); if (KD.kind && KD.kind !== 'helecho' && KD.kind !== 'equiseto') return early(KD.kind, KD.e, D, raw.hue * 91 + raw.leaf * 37, raw);
+    const KD = Sim.kindOf(raw); if (KD.kind && KD.kind !== 'helecho' && KD.kind !== 'equiseto') return early(KD.kind, KD.e, D, raw.sd_ ?? raw.hue * 91 + raw.leaf * 37, raw);
     return Flora.build(raw, KD, D);
   }
   const fruitCol = raw => Flora.colR(raw);
