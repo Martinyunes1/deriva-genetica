@@ -6,7 +6,7 @@ const Mesher = (() => {
 })();
 // Cámara isométrica, preparación del mundo, fichas y árboles genéticos.
 {
-  const { S, clamp, lerp, smooth, heightAt, surf, GENES, IX, N, PG, PK, HALF, SN, SS } = Sim, $ = id => document.getElementById(id), KEY = 'deriva.v10', VER = '0.43', /* sube con cada actualización */ OLD = ['deriva.v9', 'deriva.v7', 'deriva.v5', 'deriva.v4', 'deriva.v3'], { BN, BC } = Sim;
+  const { S, clamp, lerp, smooth, heightAt, surf, GENES, IX, N, PG, PK, HALF, SN, SS } = Sim, $ = id => document.getElementById(id), KEY = 'deriva.v10', VER = '0.44', /* sube con cada actualización */ OLD = ['deriva.v9', 'deriva.v7', 'deriva.v5', 'deriva.v4', 'deriva.v3'], { BN, BC } = Sim;
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), cap1 = s => s[0].toUpperCase() + s.slice(1);
   THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', 'vec3 CustomToneMapping(vec3 c){c=max(c*1.04-.008,0.);c=mix(vec3(dot(c,vec3(.25,.65,.1))),c,1.1);c=max(c*(1.+.22*(smoothstep(0.,.5,c)-.62)),0.);return mix(c,1.-.42*exp(-(c-.58)/.42),step(.58,c));}'); // las luces fuertes se suavizan en vez de quemarse
   { // sombras suaves y quietas: 9 lecturas pesadas según la posición, sin ruido
