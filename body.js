@@ -158,6 +158,7 @@ float hebra(vec3 P,vec3 n){float ty=uFu.z,F=ty<.5?54.:ty<1.5?30.:ty<2.5?44.:ty<4
   const nz3 = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); };
   const nrm3 = (P, i) => { const a = [P[i + 3] - P[i], P[i + 4] - P[i + 1], P[i + 5] - P[i + 2]], b = [P[i + 6] - P[i], P[i + 7] - P[i + 1], P[i + 8] - P[i + 2]], n = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...n) || 1; return n.map(v => v / l * 127); };
   function plant(raw, D = 1) {
+    if (raw.sombrero !== undefined) return Flora.hongo(raw, D); if (raw.pasto) return Flora.pasto(raw, D);
     const KD = Sim.kindOf(raw); if (KD.kind === 'musgo') return Flora.musgo(raw, KD, D); if (KD.kind && KD.kind !== 'helecho' && KD.kind !== 'equiseto') return early(KD.kind, KD.e, D, raw.sd_ ?? raw.hue * 91 + raw.leaf * 37, raw);
     return Flora.build(raw, KD, D);
   }
